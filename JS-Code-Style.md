@@ -127,10 +127,20 @@ console.log('hello %s', 'world!') // Output: hello world!
 Use spaces to indicate operators: 
 
 ```javascript
-let a = b + c;
+let a = b[1 + 2]
+let a = 2 * (b + c * (d + e));
+let a = a + e % 2
 
-if ( ololo != alala ) { ... }
+if (ololo != alala) { ... }
 
+```
+
+**Exceptions:**
+
+```
+let a = !true
+let b = ~a
+let c = -a
 ```
 
 ## Formating
@@ -148,7 +158,7 @@ let a = 1
 let b = 3
 let c = a + b
 
-for ( let i = 0; i < 10; i++ ) { ... }
+for (let i = 0; i < 10; i++) { ... }
 
 // also, if you have a grose code like this, use semoclons
 function replace(a, b) { let temp = a; a = b; b = temp }
@@ -161,20 +171,17 @@ Google recomends 80 characters, I saw somewhere 60 and 100. My normal notepad wi
 
 ### Line Wraping
 
-If you have a line longer than your screen, wrap it.
-
-- **Functions and Conditionals Satements**: Wrap line by parameters. Use double indention before parameters
+- **Functions and Conditionals Satements**: Wrap line by parameters. Use double indention before parameters.
 
 ```javascript
-function doSomething( veryDescriptiveArgumentNumberOne,
-    	veryDescriptiveArgumentTwo,
-    	tableModelEventHandlerProxy,
-    	artichokeDescriptorAdapterIterator) {
-
+function doSomething({
+    veryDescriptiveArgumentNumberOne,
+    veryDescriptiveArgumentTwo,
+    tableModelEventHandlerProxy,
+    artichokeDescriptorAdapterIterator
+}) {  
     doStuff()
-    
 }
-
 ```
 
 - **Objects**: Wrap line by methonds. Each methond in a separate line indented by [single indentation](#Tabulation) interval
@@ -182,11 +189,11 @@ function doSomething( veryDescriptiveArgumentNumberOne,
 ```javascript
 {
     const crypto = require('crypto');
-    const hash = crypto.createHash('sha256')
+    const hash = crypto
+        .createHash('sha256')
         .update(pwd)
-        .digest('base64');
+        .digest('base64');   
 }
-
 ```
 
 ### Code blocks
@@ -199,18 +206,18 @@ function doSomething( veryDescriptiveArgumentNumberOne,
 - Line break after the closing brace if that brace terminates a statement or the body of a function or class statement, or a class method. Specifically, there is no line break after the brace if it is followed by `else`, `catch`, and `while` or comma or right-parenthesis.
 
 ```javascript
-function fName(param1, param2) {
+function fName({param1, param2, param3}) {
     doStuff(param1, param2)
 }
 
-if ( true ) {
-	doStuff()
+if (true) {
+    doStuff()
 } else {
-	doNotDoStuff()
+    doNotDoStuff()
 }
 
 functionWithCallabck(param1, function(err, data) {
-	...
+    ...
 })
 
 ```
@@ -224,16 +231,17 @@ functionWithCallabck(param1, function(err, data) {
 
 ```javascript
 // fine
-while ( true ) {
+while (true) {
 	...
 }
 
 // fine
-while ( (ololo == alala) || (myObj.param != udefined) ) {
+while ((ololo == alala || myObj.param != udefined) && 
+       (ololo == alala || myObj.param != udefined)){
 	...
 }
 // fine
-if ( (smth == anth) && myObj.boolParam ) {
+if (((smth == anth) && myObj.boolParam) {
 	...
 }
 
@@ -243,7 +251,7 @@ while true {
 }
 
 // bad
-if ( ololo == alala || myObj.param != udefined ) {
+if (ololo == alala || myObj.param != udefined) {
 	...
 }
 
@@ -255,14 +263,14 @@ Always use braces after keywords:
 
 ```javascript 
 // fine
-if ( true ) { 
+if (true) { 
     ... 
 }
 
 // bad
-if ( true )
-    if ( ololo == alala || myObj.param != udefined )
-        if ( condition )
+if (true)
+    if (ololo == alala || myObj.param != udefined)
+        if (condition)
             doStuff()
     else
         doNotDoStuff()
@@ -271,8 +279,8 @@ if ( true )
 **Exception**: A simple if statement that can fit entirely on a single line with no wrapping (and that doesn’t have an else) may be kept on a single line with no braces when it improves readability. This is the **only case** in which a control structure may omit braces and newlines.
 
 ```javascript 
-if ( condition ) return
-if ( err ) throw new Error(err)
+if (condition) return
+if (err) throw new Error(err)
 ```
 
 ### Keyword Formating
@@ -280,7 +288,7 @@ if ( err ) throw new Error(err)
 - Space after keywords: 
 
 ```javascript
-if ( condition ) { 
+if (condition) { 
     ...
 }
 ```
@@ -288,7 +296,7 @@ if ( condition ) {
 - Spaces before/after brackets to indicate conditions: 
 
 ```javascript
-if ( (ololo != alala) && (smth == anth) ) {
+if ((ololo != alala) && (smth == anth)) {
     ...
 }
 
@@ -297,7 +305,7 @@ if ( (ololo != alala) && (smth == anth) ) {
 **Exception**: If there's not condition `!`, use space after if.
 
 ```javascript
-if (! (ololo != alala) && (smth == anth) ) {
+if (!(ololo != alala) && (smth == anth)) {
 	...
 }
 ```
@@ -305,6 +313,15 @@ if (! (ololo != alala) && (smth == anth) ) {
 ## Switch Statement
 
 ### **Use dictionaries instead of switches**
+
+```javascript
+var options = {
+    'ololo': doStuff, 
+    'alala': doNotDoStuff
+}
+
+options[option]() || doDefaultStuff()
+```
 
 But if, for some weird reason, you do use `switch`:
 
@@ -315,15 +332,15 @@ But if, for some weird reason, you do use `switch`:
 ```javascript
 switch (option) {
     case 'ololo':
-        doStuff();
-        break;
+        doStuff()
+        break
 
     case 'alala':
-        doNotDoStuff();
-        break;
+        doNotDoStuff()
+        break
 
     default:
-        throw new Error('Error:((');
+        doDefaultStuff()
 }
 ```
 
@@ -333,7 +350,7 @@ switch (option) {
 
 **Function declaration:**
 
-```
+```javascript
 function coolGuy({name, roles, language}) {
     return {
         name,
@@ -345,7 +362,7 @@ function coolGuy({name, roles, language}) {
 
 **Usage:**
 
-```
+```javascript
 coolGuy({
     name: props[0],
     roles: props[2],
@@ -356,3 +373,39 @@ coolGuy({
 ## Classes
 
 ## Commenting
+
+### In block commenting
+
+Rules:
+- 1 sentence - begins with lowercase, without `.`
+- Multiple sentence - begins with a capital, `.` after each sentence
+
+```javascript
+/* This id a big multiline comment.
+ * It's really big.
+ * And long.
+ */
+ 
+ // this is fine
+ 
+ // This is fine as well. Two sentences lol.
+```
+
+
+### Functions commenting
+
+```javascript
+/* FUNCTION:
+ *    Returns 2 numbers in an array
+ * PARAMS:
+ *    int - first parameter
+ *    int - second parameter
+ * RETURNS:
+ *    [int, int] - resulting array
+ */
+function happyFunction({firstParam, secondParam}) {
+    return [firstParam, secondParam]
+}
+```
+
+### Classes commenting
