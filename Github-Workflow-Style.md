@@ -4,22 +4,22 @@
 
 **Style:** 
 - Begins with a capital
-- Follows template: this commit will {commit message}
+- Follows template: this commit {commit message **in past tense**}
 
 **Examples:** 
-- `Setup small file fetching` 
-- `Update .gitignore`
+- `Set up small file fetching` 
+- `Updated .gitignore`
         
 ### Commit Body
 
 **Style:** 
 - Each commit should have a body
 - Begins with a lowercase letter preceded by `-`
-- Follows template: this commit will {description message}
+- Follows template: this commit {description message **in past tense**}
 
 **Examples:** 
-- `- edit index.html structure` 
-- `- fix main.js style`
+- `- edited index.html structure` 
+- `- fixed main.js style`
 ## Pull Requests
 
 ### Length
